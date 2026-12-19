@@ -1,4 +1,4 @@
-How many Americans file a new claim for unemployment benefits each week, since 1967, with continued claims and the insured unemployment rate. Claims averaged 207,000 a week in 2026, the lowest since 1969; they peaked at 6.1 million in April 2020. From the US Department of Labor, updated weekly.
+Americans filed an average of 207,000 new unemployment claims a week in 2026, the fewest since 1969; the peak was 6.1 million in April 2020. Weekly initial claims for unemployment benefits since 1967, with continued claims and the insured unemployment rate. From the US Department of Labor, updated weekly.
 
 ## What stands out
 
