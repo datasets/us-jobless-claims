@@ -1,0 +1,217 @@
+{
+  "name": "us-jobless-claims",
+  "title": "US weekly jobless claims",
+  "description": "How many Americans file a new claim for unemployment benefits each week, since 1967, with continued claims and the insured unemployment rate. Claims averaged 207,000 a week in 2026, the lowest since 1969; they peaked at 6.1 million in April 2020.",
+  "keywords": [
+    "jobless claims",
+    "initial jobless claims",
+    "unemployment insurance claims",
+    "weekly unemployment claims",
+    "continued claims",
+    "us labor market"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US Department of Labor.",
+      "path": "https://www.usa.gov/government-works"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Department of Labor, Employment and Training Administration, Weekly Claims Data (national, report r539cy)",
+      "path": "https://oui.doleta.gov/unemploy/claims.asp"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 45,
+    "gate": {
+      "resources": {
+        "claims": {
+          "minRows": 3000,
+          "key": "week_ending",
+          "dateField": "week_ending",
+          "noFutureDates": true
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-jobless-claims.csv",
+      "name": "claims",
+      "title": "US weekly initial and continued jobless claims since 1967",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_ending"
+        ],
+        "fields": [
+          {
+            "name": "week_ending",
+            "type": "date",
+            "description": "Week ending (Saturday)."
+          },
+          {
+            "name": "initial_claims",
+            "type": "integer",
+            "description": "Initial claims for unemployment insurance filed that week, not seasonally adjusted."
+          },
+          {
+            "name": "initial_claims_sa",
+            "type": "integer",
+            "description": "Initial claims, seasonally adjusted."
+          },
+          {
+            "name": "initial_claims_sa_4wk",
+            "type": "integer",
+            "description": "Four-week moving average of seasonally adjusted initial claims."
+          },
+          {
+            "name": "initial_seasonal_factor",
+            "type": "number",
+            "description": "Seasonal factor applied to initial claims (100 = no adjustment)."
+          },
+          {
+            "name": "continued_claims",
+            "type": "integer",
+            "description": "Continued claims (insured unemployment) that week, not seasonally adjusted."
+          },
+          {
+            "name": "continued_claims_sa",
+            "type": "integer",
+            "description": "Continued claims, seasonally adjusted."
+          },
+          {
+            "name": "continued_claims_sa_4wk",
+            "type": "integer",
+            "description": "Four-week moving average of seasonally adjusted continued claims."
+          },
+          {
+            "name": "continued_seasonal_factor",
+            "type": "number",
+            "description": "Seasonal factor applied to continued claims."
+          },
+          {
+            "name": "insured_unemployment_rate",
+            "type": "number",
+            "description": "Insured unemployment rate, percent of covered employment, not seasonally adjusted (from 1971).",
+            "unit": "percent"
+          },
+          {
+            "name": "insured_unemployment_rate_sa",
+            "type": "number",
+            "description": "Insured unemployment rate, seasonally adjusted (from 1971).",
+            "unit": "percent"
+          },
+          {
+            "name": "covered_employment",
+            "type": "integer",
+            "description": "Employment covered by state unemployment insurance (from 1971)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual",
+      "title": "Jobless claims averaged 207,000 a week in 2026, the lowest since 1969",
+      "description": "Average weekly initial claims for unemployment insurance, seasonally adjusted, thousands, by year, 1967-2026 (the latest year, in red, is partial: 2026 runs to late November). The weekly peak was 6.1 million in early April 2020.",
+      "resources": [
+        "claims"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(slice(datum.week_ending, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.initial_claims_sa) / 1000",
+            "as": "k"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "k",
+                "as": "avg"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "latest_yr"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr === datum.latest_yr ? 'latest' : 'past'",
+            "as": "hl"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "datum.label % 10 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "avg",
+            "type": "quantitative",
+            "title": "Weekly initial claims, yearly average (thousands)"
+          },
+          "color": {
+            "field": "hl",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "past",
+                "latest"
+              ],
+              "range": [
+                "#111827",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year"
+            },
+            {
+              "field": "avg",
+              "title": "Average (thousands)",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
