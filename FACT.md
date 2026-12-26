@@ -14,4 +14,4 @@ print(min((int(x['initial_claims_sa']), x['week_ending']) for x in r if x['week_
 PY
 ```
 
-Expected: annual averages 1969 196,385; 1968 197,058; 2026 207,489 (47 weeks to 21 Nov); 1982 586k; 2009 574k; 2019 218k; 2020 1.358m. Peak 6,137,000 (2020-04-04); previous record 695,000 (1982-10-02); 2009 peak 665,000; min since 1970 189,000 (2026-07-18). 3,125 weeks to 2026-11-21.
+Expected: annual averages 1969 196,385; 1968 197,058; 2026 206,938 (48 weeks to 28 Nov); 1982 586k; 2009 574k; 2019 218k; 2020 1.358m. Peak 6,137,000 (2020-04-04); previous record 695,000 (1982-10-02); 2009 peak 665,000; min since 1970 181,000 (2026-11-28; last as low 1969-05-24, 180,000). 3,126 weeks to 2026-11-28.

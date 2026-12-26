@@ -1,8 +1,8 @@
-Americans filed an average of 207,000 new unemployment claims a week in 2026, the fewest since 1969; the peak was 6.1 million in April 2020. Weekly initial claims for unemployment benefits since 1967, with continued claims and the insured unemployment rate. From the US Department of Labor, updated weekly.
+Americans filed an average of 207,000 new unemployment claims a week in 2026 up to late November, the fewest since 1969; the peak was 6.1 million in April 2020. Weekly initial claims for unemployment benefits since 1967, with continued claims and the insured unemployment rate. From the US Department of Labor, updated weekly.
 
 ## What stands out
 
-- **Lowest since the late 1960s.** Seasonally adjusted initial claims averaged 207,000 a week in 2026 (to late November); only 1968 and 1969 were lower. The lowest single week since 1970 was 189,000, in July 2026.
+- **Lowest since the late 1960s.** Seasonally adjusted initial claims averaged 207,000 a week in 2026 (January to late November); only 1968 and 1969 were lower. The week to 28 November 2026, at 181,000, was the lowest since May 1969.
 - **The pandemic shock dwarfs every recession.** Claims reached 6.1 million in the week to 4 April 2020, nine times the previous record of 695,000 in October 1982. In 2009 they peaked at 665,000.
 - **Recessions show up sharply here.** Yearly averages jumped from 218,000 in 2019 to 1.36 million in 2020, and were about 585,000 in 1982 and 575,000 in 2009.
 
@@ -10,7 +10,7 @@ Americans filed an average of 207,000 new unemployment claims a week in 2026, th
 
 ### data/us-jobless-claims.csv
 
-One row per week (3,125 weeks, January 1967 to the latest report), by week-ending Saturday: initial claims (not seasonally adjusted, seasonally adjusted, four-week average and seasonal factor), the same for continued claims, the insured unemployment rate and covered employment (from 1971).
+One row per week (more than 3,000 weeks, January 1967 to the latest report), by week-ending Saturday: initial claims (not seasonally adjusted, seasonally adjusted, four-week average and seasonal factor), the same for continued claims, the insured unemployment rate and covered employment (from 1971).
 
 ## Caveats
 
